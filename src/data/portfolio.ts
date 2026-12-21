@@ -31,20 +31,25 @@ export const portfolio = {
   ],
   skills: [
     {
-      label: 'AI & intelligent systems',
-      items: ['Generative AI', 'Agentic AI', 'RAG', 'Prompt engineering', 'LLM APIs'],
+      label: 'Programming languages',
+      items: ['Python', 'JavaScript', 'HTML', 'CSS'],
     },
     {
-      label: 'Development',
-      items: ['Python', 'JavaScript', 'HTML', 'CSS', 'Data structures & algorithms', 'DBMS'],
+      label: 'AI & intelligent systems',
+      items: ['Generative AI', 'Agentic AI', 'RAG', 'Prompt engineering', 'LLM APIs'],
     },
     {
       label: 'Tools & platforms',
       items: ['MongoDB', 'Firebase', 'Supabase', 'Git & GitHub', 'Stitch tool', 'Jupyter Notebook'],
     },
+    {
+      label: 'Core fundamentals',
+      items: ['Data structures & algorithms', 'DBMS', 'Python problem solving'],
+    },
   ],
   projects: [
     {
+      slug: 'nyay-ai',
       number: '01',
       name: 'Nyay-AI',
       type: 'Multilingual legal assistant',
@@ -57,6 +62,7 @@ export const portfolio = {
       icon: 'justice',
     },
     {
+      slug: 'rti-assistant',
       number: '02',
       name: 'AI-powered RTI assistant',
       type: 'Smart India Hackathon 2026',
@@ -69,6 +75,7 @@ export const portfolio = {
       icon: 'civic',
     },
     {
+      slug: 'road-safety',
       number: '03',
       name: 'Road safety platform',
       type: 'IIT Madras Road Safety Hackathon · 2026',
@@ -96,6 +103,36 @@ export const portfolio = {
       title: 'HackerRank · Python',
       detail: 'Silver badge in Python problem solving.',
       mark: 'HR',
+    },
+  ],
+  certificates: [
+    {
+      title: 'AWS Academy Cloud Foundations',
+      issuer: 'AWS Academy',
+      detail: 'Cloud foundations certification.',
+    },
+  ],
+  hackathons: [
+    {
+      time: '2026',
+      title: 'Smart India Hackathon',
+      project: 'AI-powered RTI assistant',
+      detail: 'Designed an assistant concept for automated RTI drafting, exploring multilingual NLP and OCR for regional-language accessibility.',
+      slug: 'rti-assistant',
+    },
+    {
+      time: '2026',
+      title: 'IIT Madras Road Safety Hackathon',
+      project: 'Road safety platform',
+      detail: 'Led a 10-member team building an Android application for road-safety compliance and driver awareness.',
+      slug: 'road-safety',
+    },
+    {
+      time: 'Collaborative hackathon',
+      title: 'OpenAI × NamasteDev',
+      project: 'Nyay-AI',
+      detail: 'Built a multilingual legal assistant and document analyzer for more accessible legal information.',
+      slug: 'nyay-ai',
     },
   ],
   languages: ['English', 'Hindi', 'Telugu', 'Malayalam', 'Tamil'],
