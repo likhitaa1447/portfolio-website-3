@@ -3,8 +3,6 @@
 
 :root {
   font-family: 'Inter', sans-serif;
-  color: #f4f4fa;
-  background: #090912;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -12,18 +10,82 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
+  color-scheme: dark;
+
   --page: #090912;
   --surface: #11111b;
   --card: #171525;
-  --purple: #a78bfa;
+  --purple: #8b5cf6;
+  --purple-soft: #a994e6;
   --purple-strong: #8b5cf6;
-  --cyan: #67dfee;
+  --cyan: #22d3ee;
+  --cyan-soft: #67dfee;
   --text: #f4f4fa;
+  --text-soft: #c1bbd0;
   --muted: #a1a1aa;
   --faint: #696977;
   --line: rgba(209, 205, 235, 0.1);
+  --line-strong: rgba(209, 205, 235, 0.18);
+  --nav-bg: rgba(15, 15, 24, 0.82);
+  --panel-bg: rgba(17, 17, 27, 0.92);
+  --panel-soft: rgba(255, 255, 255, 0.025);
+  --page-glow: rgba(104, 71, 165, 0.105);
+  --grid-line: rgba(196, 184, 227, 0.035);
+  --shadow: rgba(0, 0, 0, 0.2);
+  --text-on-accent: #f4f4fa;
+  --button-primary-bg: linear-gradient(110deg, rgba(126, 87, 212, 0.27), rgba(73, 63, 117, 0.17));
+  --button-primary-hover-bg: linear-gradient(110deg, rgba(126, 87, 212, 0.39), rgba(73, 63, 117, 0.23));
+  --button-primary-border: rgba(184, 159, 245, 0.4);
+  --button-primary-hover-border: rgba(184, 159, 245, 0.7);
+  --button-primary-text: #f0ebff;
+  --button-outline-border: rgba(174, 153, 229, 0.28);
+  --button-outline-hover-border: rgba(174, 153, 229, 0.58);
+  --button-outline-text: #e4d9ff;
+  --toggle-bg: rgba(255, 255, 255, 0.045);
+  --toggle-thumb: rgba(139, 92, 246, 0.22);
+  --toggle-icon: #bcb8c5;
+  --toggle-selected: #f4f4fa;
   --mono: 'JetBrains Mono', monospace;
   --display: 'Space Grotesk', sans-serif;
+  color: var(--text);
+  background: var(--page);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page: #f7f7fc;
+  --surface: #f0eff8;
+  --card: #ffffff;
+  --purple: #7c3aed;
+  --purple-soft: #6d28d9;
+  --purple-strong: #7c3aed;
+  --cyan: #0e7490;
+  --cyan-soft: #0e7490;
+  --text: #171525;
+  --text-soft: #39364b;
+  --muted: #5b5b6b;
+  --faint: #69667a;
+  --line: rgba(23, 21, 37, 0.12);
+  --line-strong: rgba(23, 21, 37, 0.2);
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --panel-bg: rgba(255, 255, 255, 0.92);
+  --panel-soft: rgba(23, 21, 37, 0.035);
+  --page-glow: rgba(124, 58, 237, 0.07);
+  --grid-line: rgba(23, 21, 37, 0.045);
+  --shadow: rgba(43, 35, 67, 0.09);
+  --text-on-accent: #ffffff;
+  --button-primary-bg: linear-gradient(110deg, rgba(124, 58, 237, 0.12), rgba(8, 145, 178, 0.07));
+  --button-primary-hover-bg: linear-gradient(110deg, rgba(124, 58, 237, 0.2), rgba(8, 145, 178, 0.11));
+  --button-primary-border: rgba(124, 58, 237, 0.34);
+  --button-primary-hover-border: rgba(124, 58, 237, 0.58);
+  --button-primary-text: #34204f;
+  --button-outline-border: rgba(124, 58, 237, 0.3);
+  --button-outline-hover-border: rgba(124, 58, 237, 0.55);
+  --button-outline-text: #5727a0;
+  --toggle-bg: rgba(23, 21, 37, 0.055);
+  --toggle-thumb: rgba(124, 58, 237, 0.16);
+  --toggle-icon: #77748a;
+  --toggle-selected: #34204f;
 }
 
 * {
@@ -41,9 +103,10 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 47% -25%, rgba(104, 71, 165, 0.105), transparent 49%),
+    radial-gradient(ellipse at 47% -25%, var(--page-glow), transparent 49%),
     var(--page);
   color: var(--text);
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
 body::before {
@@ -70,8 +133,8 @@ button {
 }
 
 ::selection {
-  color: #fff;
-  background: rgba(139, 92, 246, 0.55);
+  color: var(--text-on-accent);
+  background: color-mix(in srgb, var(--purple) 62%, transparent);
 }
 
 :focus-visible {

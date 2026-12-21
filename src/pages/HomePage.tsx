@@ -74,7 +74,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-preview">
-        <Reveal className="home-preview-label"><span className="eyebrow">CURRENTLY EXPLORING</span><span className="mono-label">01 / 03</span></Reveal>
+        <Reveal className="home-preview-label"><span className="eyebrow">CURRENTLY EXPLORING</span>        <span className="mono-label">01 / 05</span></Reveal>
         <Reveal className="home-preview-content">
           <span className="preview-symbol">न्याय<span>AI</span></span>
           <div><p className="eyebrow">MULTILINGUAL LEGAL ASSISTANT</p><h2>Nyay-AI</h2><p>Legal information, document understanding, and language accessibility in one project.</p></div>

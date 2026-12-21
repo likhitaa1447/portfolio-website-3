@@ -1,6 +1,55 @@
 import type { CaseStudy } from '../data/caseStudies'
 
 export default function ProjectArtwork({ visual }: { visual: CaseStudy['visual'] }) {
+  if (visual === 'ml') {
+    return (
+      <div className="project-art ml-art" aria-hidden="true">
+        <span className="art-coordinate">ML LAB / DRAFT</span>
+        <span className="art-side-note">NO VERIFIED<br />DATA OR RESULTS</span>
+        <div className="ml-lab-layout">
+          <div className="ml-dataset-panel">
+            <div className="ml-panel-heading"><span>01 / INPUT DATA</span><i>AWAITING SOURCE</i></div>
+            <div className="ml-empty-chart">
+              <i className="chart-axis chart-axis-x" />
+              <i className="chart-axis chart-axis-y" />
+              <span>NO DATA PLOTTED</span>
+            </div>
+          </div>
+          <div className="ml-pipeline">
+            <div><i>02</i><span>PREPROCESSING<br />NOT PROVIDED</span></div>
+            <i className="ml-pipeline-link" />
+            <div><i>03</i><span>MODEL<br />UNCONFIRMED</span></div>
+            <i className="ml-pipeline-link" />
+            <div><i>04</i><span>EVALUATION<br />NO METRICS</span></div>
+          </div>
+        </div>
+        <span className="ml-schematic-note">ILLUSTRATIVE WORKFLOW ONLY · NOT MODEL OUTPUT</span>
+      </div>
+    )
+  }
+
+  if (visual === 'automation') {
+    return (
+      <div className="project-art automation-art" aria-hidden="true">
+        <span className="art-coordinate">DAILY BRIEF / PIPELINE</span>
+        <span className="art-side-note">SCHEDULED<br />WORKFLOW</span>
+        <svg className="automation-connectors" viewBox="0 0 760 430" fill="none" aria-hidden="true">
+          <path d="M92 112h184m14 0h184m14 0h180M92 318h184m14 0h184m14 0h180M184 126v178m198-178v178m198-178v178" />
+        </svg>
+        <div className="automation-stages">
+          <div className="automation-stage"><i>01</i><strong>WEATHER</strong><span>Groq + search</span></div>
+          <div className="automation-stage"><i>02</i><strong>PROCESS</strong><span>Factual readings</span></div>
+          <div className="automation-stage"><i>03</i><strong>WORLD NEWS</strong><span>FreeNewsAPI</span></div>
+          <div className="automation-stage"><i>04</i><strong>INDIA NEWS</strong><span>FreeNewsAPI</span></div>
+          <div className="automation-stage"><i>05</i><strong>ASSEMBLE</strong><span>HTML + text</span></div>
+          <div className="automation-stage"><i>06</i><strong>EMAIL</strong><span>Gmail SMTP</span></div>
+          <div className="automation-stage automation-schedule"><i>07</i><strong>GITHUB ACTIONS</strong><span>Scheduled / manual</span></div>
+        </div>
+        <span className="automation-schematic-note">SOURCE-BASED WORKFLOW · NOT LIVE STATUS</span>
+      </div>
+    )
+  }
+
   if (visual === 'legal') {
     return (
       <div className="project-art legal-art" aria-hidden="true">

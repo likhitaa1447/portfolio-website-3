@@ -4,6 +4,7 @@ import { NavLink, useLocation, useNavigationType } from 'react-router-dom'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { portfolio } from '../data/portfolio'
 import { getCaseStudy } from '../data/caseStudies'
+import ThemeToggle from '../theme/ThemeToggle'
 
 const links = [
   { label: 'Home', to: '/', end: true },
@@ -67,6 +68,7 @@ function Navigation() {
             )}
           </NavLink>
         ))}
+        <ThemeToggle />
         <NavLink className="navigation-contact" to="/contact" onClick={closeMenu}>
           Let’s talk <ArrowUpRight size={14} />
         </NavLink>

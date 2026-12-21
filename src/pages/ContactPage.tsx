@@ -3,11 +3,13 @@ import { ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import MagneticLink from '../components/MagneticLink'
 import { portfolio } from '../data/portfolio'
+import { useTheme } from '../theme/useTheme'
 
 const ContactOrb = lazy(() => import('../components/ContactOrb'))
 
 export default function ContactPage() {
   const reduceMotion = useReducedMotion()
+  const { theme } = useTheme()
   const [useFallback, setUseFallback] = useState(false)
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function ContactPage() {
         <div className="contact-object-wrap">
           {useFallback || reduceMotion
             ? <div className="contact-orb-fallback" aria-hidden="true"><i /><i /><i /><span /></div>
-            : <Suspense fallback={<div className="contact-orb-fallback" aria-hidden="true"><i /><i /><i /><span /></div>}><ContactOrb /></Suspense>}
+            : <Suspense fallback={<div className="contact-orb-fallback" aria-hidden="true"><i /><i /><i /><span /></div>}><ContactOrb theme={theme} /></Suspense>}
           <span className="contact-object-caption">A SIGNAL, SENT BOTH WAYS</span>
         </div>
         <div className="contact-bottom-line"><span>NO FORM. NO FRICTION.</span><span>JUST A HUMAN CONVERSATION.</span></div>

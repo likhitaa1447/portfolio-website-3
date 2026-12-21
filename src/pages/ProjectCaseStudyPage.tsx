@@ -27,6 +27,7 @@ export default function ProjectCaseStudyPage() {
       <section className="case-hero">
         <Link className="case-back" to="/projects"><ArrowLeft size={14} /> PROJECT GALLERY</Link>
         <PageHeading eyebrow={project.eyebrow} title={project.title} accent="." description={project.subtitle} number={project.slug.slice(0, 2).toUpperCase()} />
+        {project.category && <p className="case-category">{project.category}</p>}
         <motion.div
           className="case-art-frame"
           initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
@@ -34,7 +35,13 @@ export default function ProjectCaseStudyPage() {
           transition={{ duration: reduceMotion ? 0 : 0.6, delay: 0.12 }}
         >
           <ProjectArtwork visual={project.visual} />
-          <span className="case-art-tag">{project.visual === 'legal' ? 'DOCUMENT INTELLIGENCE' : project.visual === 'civic' ? 'CITIZEN WORKFLOW' : 'ROUTE INTELLIGENCE'}</span>
+          <span className="case-art-tag">
+            {project.visual === 'legal' ? 'DOCUMENT INTELLIGENCE'
+              : project.visual === 'civic' ? 'CITIZEN WORKFLOW'
+                : project.visual === 'road' ? 'ROUTE INTELLIGENCE'
+                  : project.visual === 'ml' ? 'ML WORKFLOW / DRAFT'
+                    : 'AUTOMATION PIPELINE'}
+          </span>
         </motion.div>
         <div className="case-facts">
           {project.facts.map((fact, index) => (
@@ -64,11 +71,15 @@ export default function ProjectCaseStudyPage() {
                 ? { opacity: 0, x: -18, scaleX: 0.92 }
                 : project.visual === 'civic'
                   ? { opacity: 0, y: 17, rotateX: -16 }
-                  : { opacity: 0, x: 25, scale: 0.96 }}
+                  : project.visual === 'road'
+                    ? { opacity: 0, x: 25, scale: 0.96 }
+                    : project.visual === 'ml'
+                      ? { opacity: 0, y: 20, scale: 0.96 }
+                      : { opacity: 0, x: 20, rotateY: -8, scale: 0.97 }}
               whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, scaleX: 1, rotateX: 0 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{
-                duration: reduceMotion ? 0 : project.visual === 'legal' ? 0.55 : project.visual === 'civic' ? 0.42 : 0.48,
+                duration: reduceMotion ? 0 : project.visual === 'legal' ? 0.55 : project.visual === 'civic' ? 0.42 : project.visual === 'ml' ? 0.5 : 0.48,
                 delay: reduceMotion ? 0 : index * (project.visual === 'road' ? 0.12 : 0.07),
                 ease: [0.2, 0.7, 0.2, 1],
               }}
@@ -96,7 +107,24 @@ export default function ProjectCaseStudyPage() {
         </div>
       </section>
 
+      {project.draftRequirements && (
+        <section className="case-details-needed" aria-labelledby="case-details-needed-title">
+          <div>
+            <p className="eyebrow">DRAFT · DETAILS TO VERIFY</p>
+            <h2 id="case-details-needed-title">What’s needed<br /><span>to complete this story.</span></h2>
+          </div>
+          <ul>
+            {project.draftRequirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
+          </ul>
+        </section>
+      )}
+
       <p className="case-note">{project.note}</p>
+      {project.repository && (
+        <a className="case-repository-link" href={project.repository} target="_blank" rel="noreferrer">
+          VIEW SOURCE REPOSITORY <ArrowUpRight size={14} />
+        </a>
+      )}
       <nav className="case-pagination" aria-label="Other project case studies">
         <Link to={`/projects/${neighbours.previous.slug}`}><ArrowLeft size={16} /><span><small>PREVIOUS CASE</small>{neighbours.previous.title}</span></Link>
         <Link to="/projects">ALL PROJECTS <span className="pagination-grid">··<br />··</span></Link>

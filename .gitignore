@@ -26,6 +26,8 @@ test-results/
 # Tool caches
 .vite/
 .turbo/
+.vercel/
+.netlify/
 
 # TypeScript build info
 *.tsbuildinfo

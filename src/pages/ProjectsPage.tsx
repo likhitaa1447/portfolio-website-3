@@ -37,7 +37,7 @@ export default function ProjectsPage() {
           eyebrow="03 / PROJECT EXHIBITION"
           title="Built in"
           accent="the real world."
-          description="Three explorations in AI, civic access, and safer journeys."
+          description="Five projects across AI, civic access, machine learning, automation, and safer journeys."
           number="03"
         />
         <div className="gallery-counter"><span>SELECTED WORKS</span><strong>0{activeIndex + 1}<i>/</i>0{caseStudies.length}</strong></div>
@@ -49,14 +49,23 @@ export default function ProjectsPage() {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               className={`gallery-art-motion art-${project.visual}`}
-              ref={visualRef}
               key={project.slug}
-              initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.94, rotateY: reduceMotion ? 0 : -9 }}
+              initial={reduceMotion ? { opacity: 0 } : project.visual === 'ml'
+                ? { opacity: 0, scale: 0.9, y: 24, rotateX: -8 }
+                : project.visual === 'automation'
+                  ? { opacity: 0, x: 32, rotateY: 10 }
+                  : { opacity: 0, scale: 0.94, rotateY: -9 }}
               animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-              exit={{ opacity: 0, scale: reduceMotion ? 1 : 0.96, rotateY: reduceMotion ? 0 : 7 }}
+              exit={reduceMotion ? { opacity: 0 } : project.visual === 'ml'
+                ? { opacity: 0, scale: 0.96, y: -14 }
+                : project.visual === 'automation'
+                  ? { opacity: 0, x: -24, rotateY: -8 }
+                  : { opacity: 0, scale: 0.96, rotateY: 7 }}
               transition={{ duration: reduceMotion ? 0 : 0.48, ease: [0.2, 0.7, 0.2, 1] }}
             >
-              <ProjectArtwork visual={project.visual} />
+              <div className="gallery-art-tilt" ref={visualRef}>
+                <ProjectArtwork visual={project.visual} />
+              </div>
             </motion.div>
           </AnimatePresence>
           <span className="gallery-art-caption">{project.eyebrow}</span>
@@ -77,7 +86,7 @@ export default function ProjectsPage() {
               <p className="gallery-subtitle">{project.subtitle}</p>
               <p className="gallery-problem">{project.problem}</p>
               <div className="gallery-stack">
-                {project.implementation.map((item) => <span key={item.value}>{item.value}</span>)}
+                {project.implementation.map((item) => <span key={item.label}>{item.value}</span>)}
               </div>
               <Link className="button button-outline" to={`/projects/${project.slug}`}>
                 Enter case study <ArrowUpRight size={15} />

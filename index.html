@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#090912" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme')
+        const theme = savedTheme === 'light' ? 'light' : 'dark'
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]')?.setAttribute(
+          'content',
+          theme === 'light' ? '#F7F7FC' : '#090912',
+        )
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
     <meta name="description" content="Likhitaa N. J is a Computer Science and Engineering student exploring AI, machine learning, and useful software." />
     <meta property="og:title" content="Likhitaa N. J — AI Engineer & Computer Science Student" />
     <meta property="og:description" content="Building intelligent systems. Designing what’s next." />
